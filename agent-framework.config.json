@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.0",
+  "topology": "dual-agent-loop",
+  "protected_branches": ["main"],
+  "roles": {
+    "orchestrator": "antigravity",
+    "builder": "claude-code",
+    "reviewer": "antigravity",
+    "releaser": "human"
+  },
+  "max_mode": "a2a-complex",
+  "risk_floors": {
+    "default": "medium",
+    "protected_branches": "high",
+    "publish": "high"
+  },
+  "checks": {
+    "codesentry": true,
+    "typecheck": true,
+    "test": true,
+    "gate:default": true
+  }
+}

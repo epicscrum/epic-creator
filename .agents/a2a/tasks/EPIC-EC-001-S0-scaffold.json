@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0",
+  "task_id": "EPIC-EC-001-S0-scaffold",
+  "epic_id": "EPIC-EC-001",
+  "mode": "a2a-complex",
+  "base_branch": "main",
+  "base_sha": "cf1cb8a696a8e1b3fc8e4d7eada19667387d074f",
+  "allowed_files": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsconfig.esm.json",
+    "tsconfig.cjs.json",
+    ".gitattributes",
+    ".gitignore",
+    "CODEOWNERS",
+    "agent-framework.config.json",
+    ".github/workflows/ci.yml",
+    ".github/workflows/publish.yml",
+    "scripts/**",
+    "src/index.ts",
+    "tests/**",
+    "README.md"
+  ],
+  "forbidden_touches": [
+    "dist/**"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-typecheck",
+      "description": "Dual ESM/CJS TypeScript config compiles cleanly with peerDependencies @epicscrum/agent-framework >=2.0.1 <3 and zod >=3.25.28 <5",
+      "check_id": "typecheck"
+    },
+    {
+      "id": "AC-test",
+      "description": "Smoke script verifies ESM+CJS builds on zod@3.25.28 floor and agent-framework@2.0.1 subpaths; zero private leaks",
+      "check_id": "test"
+    },
+    {
+      "id": "AC-scan",
+      "description": "CodeSentry scan clean; .gitattributes contains '* text=auto eol=lf'",
+      "check_id": "codesentry"
+    }
+  ]
+}

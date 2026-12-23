@@ -1,0 +1,58 @@
+{
+  "name": "@epicscrum/epic-creator",
+  "version": "0.1.0",
+  "description": "Opt-in Epic, Sprint, Backlog, Lessons & Docs Lifecycle Management for @epicscrum/* repos.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "epic-creator": "./dist/esm/cli.js"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npm run build:esm && npm run build:cjs && node scripts/postbuild.mjs",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "prepublishOnly": "npm run build && npm run smoke"
+  },
+  "peerDependencies": {
+    "@epicscrum/agent-framework": ">=2.0.1 <3",
+    "zod": ">=3.25.28 <5"
+  },
+  "devDependencies": {
+    "@epicscrum/agent-framework": "^2.0.1",
+    "@types/node": "^20.17.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.12",
+    "zod": "^3.25.28"
+  },
+  "dependencies": {},
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epicscrum/epic-creator.git"
+  },
+  "license": "MIT"
+}
