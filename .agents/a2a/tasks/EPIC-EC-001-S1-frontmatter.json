@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0",
+  "task_id": "EPIC-EC-001-S1-frontmatter",
+  "epic_id": "EPIC-EC-001",
+  "mode": "dual-simple",
+  "base_branch": "main",
+  "base_sha": "732fc33ef0c664201ddc9287728a01aceee4ae39",
+  "allowed_files": [
+    "src/frontmatter.ts",
+    "src/index.ts",
+    "tests/frontmatter.test.ts"
+  ],
+  "forbidden_touches": [
+    "dist/**",
+    "package.json",
+    "package-lock.json",
+    ".github/**"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-typecheck",
+      "description": "Strict zero-dep YAML frontmatter subset parser, serializer, line-patcher, and writeIfChanged helper compile cleanly under dual ESM/CJS",
+      "check_id": "typecheck"
+    },
+    {
+      "id": "AC-test",
+      "description": "Table-driven unit tests cover all §4.1 edge cases (BOM, CRLF->LF, quoting special chars/globs, rejecting aliases/anchors/merge/tags/trailing comments/unquoted colons, inline/block arrays, ISO date strings, byte-for-byte line patching, idempotent writeIfChanged)",
+      "check_id": "test"
+    },
+    {
+      "id": "AC-scan",
+      "description": "CodeSentry scan clean with zero errors",
+      "check_id": "codesentry"
+    }
+  ]
+}
