@@ -56,6 +56,40 @@ export type {
   TaskBlockAcceptanceCriterion,
 } from './schemas.js';
 
+export {
+  extractManagedBlockBody,
+  renderEpicIndex,
+  renderLessonsIndex,
+  runBacklogCheck,
+  runBacklogIndex,
+} from './index-gen.js';
+export type {
+  RunBacklogCheckOptions,
+  RunBacklogCheckResult,
+  RunBacklogIndexOptions,
+  RunBacklogIndexResult,
+} from './index-gen.js';
+
+export { parseLegacyEpicTable, runMigrateIndex } from './migrate-index.js';
+export type { LegacyEpicRow, RunMigrateIndexOptions, RunMigrateIndexResult } from './migrate-index.js';
+
+export { renderEpicTemplate, renderSprintTemplate, runNewEpic, runNewSprint } from './templates.js';
+export type {
+  EpicTemplateOptions,
+  NewFileResult,
+  RunNewEpicOptions,
+  RunNewSprintOptions,
+  SprintTemplateOptions,
+} from './templates.js';
+
+export { parseDefectsFile, runDefectAdd, runDefectBatch, runDefectList } from './defects.js';
+export type {
+  RunDefectAddOptions,
+  RunDefectBatchOptions,
+  RunDefectBatchResult,
+  RunDefectListOptions,
+} from './defects.js';
+
 export const EPIC_CREATOR_VERSION = '0.1.0';
 
 const PeerContractSchema = z.object({
