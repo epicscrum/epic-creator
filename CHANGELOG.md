@@ -2,6 +2,11 @@
 
 All notable changes to `@epicscrum/epic-creator` are documented in this file.
 
+## 1.0.1
+
+- Fix invalid `--depth=0` on `git fetch origin main` in `.github/workflows/publish.yml` guard job.
+- Validate GitHub Actions OIDC trusted publishing end-to-end.
+
 ## 1.0.0
 
 Initial stable release (`EPIC-EC-001`).
