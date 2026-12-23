@@ -1,6 +1,6 @@
 {
   "name": "@epicscrum/epic-creator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Opt-in Epic, Sprint, Backlog, Lessons & Docs Lifecycle Management for @epicscrum/* repos.",
   "type": "module",
   "sideEffects": false,
