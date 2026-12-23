@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.0",
+  "task_id": "EPIC-EC-001-batch-a",
+  "epic_id": "EPIC-EC-001",
+  "mode": "dual-simple",
+  "base_branch": "main",
+  "base_sha": "b39ecc8cd9c2c29894bc6fd645cd27ba1d62da19",
+  "allowed_files": [
+    "src/index-gen.ts",
+    "src/migrate-index.ts",
+    "src/templates.ts",
+    "src/defects.ts",
+    "src/index.ts",
+    "tests/index-gen.test.ts",
+    "tests/migrate-index.test.ts",
+    "tests/templates.test.ts",
+    "tests/defects.test.ts"
+  ],
+  "forbidden_touches": [
+    "dist/**",
+    "package.json",
+    "package-lock.json",
+    ".github/**"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-typecheck",
+      "description": "All 4 Batch A modules (index-gen, migrate-index, templates, defects) compile cleanly under dual ESM/CJS with zod/v4 and @epicscrum/agent-framework/managed-block",
+      "check_id": "typecheck"
+    },
+    {
+      "id": "AC-test",
+      "description": "Inline unit tests for index-gen (version-agnostic managed-block drift, check invariants, .gitattributes eol=lf rule), migrate-index (legacy table parsing, prose preserved, unmatched rows flagged), templates (new epic/sprint), and defects (Twin-File add/list/batch)",
+      "check_id": "test"
+    },
+    {
+      "id": "AC-scan",
+      "description": "CodeSentry scan clean with zero errors and no new file_gravity_ceiling warnings",
+      "check_id": "codesentry"
+    }
+  ]
+}
