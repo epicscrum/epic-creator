@@ -124,6 +124,20 @@ export type {
   RunLessonPromoteResult,
 } from './lessons.js';
 
+export { extractTaskBlocks, runCompile } from './compile.js';
+export type { RunCompileOptions, RunCompileResult } from './compile.js';
+
+export { runStart } from './start.js';
+export type { RunStartOptions, RunStartResult } from './start.js';
+
+export { runComplete } from './complete.js';
+export type { RunCompleteOptions, RunCompleteResult } from './complete.js';
+
+export { runArchive } from './archive.js';
+export type { RunArchiveOptions, RunArchiveResult } from './archive.js';
+
+export { main } from './cli.js';
+
 export const EPIC_CREATOR_VERSION = '0.1.0';
 
 const PeerContractSchema = z.object({

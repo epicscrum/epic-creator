@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0",
+  "task_id": "EPIC-EC-001-batch-c",
+  "epic_id": "EPIC-EC-001",
+  "mode": "dual-simple",
+  "base_branch": "main",
+  "base_sha": "028cd82a2b255be6d19bd735d2a3f138bcc5e023",
+  "allowed_files": [
+    "src/compile.ts",
+    "src/start.ts",
+    "src/complete.ts",
+    "src/archive.ts",
+    "src/cli.ts",
+    "src/index.ts",
+    "tests/lifecycle.test.ts",
+    "tests/archive.test.ts",
+    "tests/integration.test.ts",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "forbidden_touches": [
+    "dist/**",
+    "package.json",
+    "package-lock.json",
+    ".github/**"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-typecheck",
+      "description": "All Batch C modules (compile, start, complete, archive, cli) compile cleanly under dual ESM/CJS reusing @epicscrum/agent-framework/{tasks,claims,validate,schemas,managed-block}",
+      "check_id": "typecheck"
+    },
+    {
+      "id": "AC-test",
+      "description": "Unit and cross-mode integration tests cover compile (1:many task blocks, --target-dir, --emit, gh base_sha), start (isPacketCommitted + readClaim / gh), complete (all task_ids verified via verifyReportForVerdict, refuses bare verdict.json, hub gh check-run, verified docs/lessons closeout), archive (clean-index + .gitattributes guard, git mv), and CLI help/dispatch",
+      "check_id": "test"
+    },
+    {
+      "id": "AC-scan",
+      "description": "CodeSentry scan clean with zero errors and no new file_gravity_ceiling warnings; README.md and CHANGELOG.md updated with zero private names or local paths",
+      "check_id": "codesentry"
+    }
+  ]
+}
