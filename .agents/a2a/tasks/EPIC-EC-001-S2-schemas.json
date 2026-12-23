@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0",
+  "task_id": "EPIC-EC-001-S2-schemas",
+  "epic_id": "EPIC-EC-001",
+  "mode": "dual-simple",
+  "base_branch": "main",
+  "base_sha": "0760d9eb8bcb31d71e78ffe089696da990348538",
+  "allowed_files": [
+    "src/schemas.ts",
+    "src/index.ts",
+    "tests/schemas.test.ts"
+  ],
+  "forbidden_touches": [
+    "dist/**",
+    "package.json",
+    "package-lock.json",
+    ".github/**"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-typecheck",
+      "description": "Zod v4 schemas (Epic, Sprint, Lesson, Defect, TaskBlock, EpicCreatorConfig) import from 'zod/v4' and reuse primitives from '@epicscrum/agent-framework/schemas'",
+      "check_id": "typecheck"
+    },
+    {
+      "id": "AC-test",
+      "description": "Unit tests validate happy paths, invalid enums/dates/repos/short SHAs, embedded TaskBlock matching TaskPacketSchema acceptance_criteria shape, and waiver min-length (20 chars)",
+      "check_id": "test"
+    },
+    {
+      "id": "AC-scan",
+      "description": "CodeSentry scan clean with zero errors and no new file_gravity_ceiling warnings",
+      "check_id": "codesentry"
+    }
+  ]
+}

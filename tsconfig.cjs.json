@@ -3,6 +3,10 @@
   "compilerOptions": {
     "module": "CommonJS",
     "moduleResolution": "Node10",
+    "baseUrl": ".",
+    "paths": {
+      "@epicscrum/agent-framework/*": ["node_modules/@epicscrum/agent-framework/dist/types/*.d.ts"]
+    },
     "outDir": "dist/cjs",
     "rootDir": "src",
     "declaration": false,
