@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.0",
+  "task_id": "EPIC-EC-001-batch-b",
+  "epic_id": "EPIC-EC-001",
+  "mode": "dual-simple",
+  "base_branch": "main",
+  "base_sha": "7090acd2aef3a4cc11c9935eaafa2fffa00b96ee",
+  "allowed_files": [
+    "src/leak-guard.ts",
+    "src/lessons.ts",
+    "src/docs-audit.ts",
+    "src/github.ts",
+    "src/index.ts",
+    "tests/leak-guard.test.ts",
+    "tests/lessons.test.ts",
+    "tests/docs-audit.test.ts",
+    "tests/github.test.ts"
+  ],
+  "forbidden_touches": [
+    "dist/**",
+    "package.json",
+    "package-lock.json",
+    ".github/**"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-typecheck",
+      "description": "All 4 Batch B modules (leak-guard, lessons, docs-audit, github) compile cleanly under dual ESM/CJS with zod/v4 and zero third-party runtime dependencies",
+      "check_id": "typecheck"
+    },
+    {
+      "id": "AC-test",
+      "description": "Inline unit tests cover leak-guard patterns + EPICSCRUM_PRIVATE_TERMS, lessons add/list/promote (remote-first + --confirm-public + leak-guard), docs-audit configurable globs/solo auto-waive/exit codes, and github gh wrapper (execFileSync mocked, exit 2 auth error, marker idempotency, pagination, push/pull/upstream, detective Done revert)",
+      "check_id": "test"
+    },
+    {
+      "id": "AC-scan",
+      "description": "CodeSentry scan clean with zero errors and no new file_gravity_ceiling warnings",
+      "check_id": "codesentry"
+    }
+  ]
+}
