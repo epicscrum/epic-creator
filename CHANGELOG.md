@@ -2,9 +2,9 @@
 
 All notable changes to `@epicscrum/epic-creator` are documented in this file.
 
-## 0.1.0
+## 1.0.0
 
-Initial build.
+Initial stable release (`EPIC-EC-001`).
 
 - Strict, zero-dependency YAML-frontmatter subset (`frontmatter.ts`): parsing, serialization, line-level patching and an idempotent `writeFileIfChanged`.
 - Zod v4 schemas for Epics, Sprints, Lessons, Defects, TaskBlocks and the package config (`schemas.ts`).

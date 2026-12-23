@@ -138,7 +138,7 @@ export type { RunArchiveOptions, RunArchiveResult } from './archive.js';
 
 export { main } from './cli.js';
 
-export const EPIC_CREATOR_VERSION = '0.1.0';
+export const EPIC_CREATOR_VERSION = '1.0.0';
 
 const PeerContractSchema = z.object({
   agentFramework: z.string(),
