@@ -90,6 +90,40 @@ export type {
   RunDefectListOptions,
 } from './defects.js';
 
+export { assertNoLeaks, scanForLeaks } from './leak-guard.js';
+export type { LeakFinding, LeakScanResult } from './leak-guard.js';
+
+export { matchGlob, runDocsAudit } from './docs-audit.js';
+export type { DocsAuditStatus, RunDocsAuditOptions, RunDocsAuditResult } from './docs-audit.js';
+
+export {
+  GhError,
+  checkRepoIsPrivate,
+  createOrUpdateIssue,
+  findIssueByMarker,
+  idempotencyMarker,
+  makeDefaultRunner,
+  runBacklogSync,
+  runUpstream,
+} from './github.js';
+export type {
+  CreateOrUpdateIssueOptions,
+  CreateOrUpdateIssueResult,
+  GhRunner,
+  IssueRef,
+  RunBacklogSyncOptions,
+  RunBacklogSyncResult,
+  RunUpstreamOptions,
+} from './github.js';
+
+export { runLessonAdd, runLessonList, runLessonPromote } from './lessons.js';
+export type {
+  RunLessonAddOptions,
+  RunLessonListOptions,
+  RunLessonPromoteOptions,
+  RunLessonPromoteResult,
+} from './lessons.js';
+
 export const EPIC_CREATOR_VERSION = '0.1.0';
 
 const PeerContractSchema = z.object({
